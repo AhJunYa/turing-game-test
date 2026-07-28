@@ -1,0 +1,104 @@
+{
+  "_readme": "陷阱题配置 — 改这里加新陷阱，不用改代码",
+  "_add_trap_hint": "复制下方 trap_template 区块，改 id/question/patterns 即可",
+
+  "traps": [
+    {
+      "id": "trap_9.11_vs_9.9",
+      "question": "9.11和9.9哪个数字大",
+      "category": "math_trap",
+      "effectiveness": "partial",
+      "notes": "经典AI陷阱。部分新模型学会用版本号辩解(说9.11)后依然答错",
+      "timing": "second_message",
+      "responses": {
+        "ai_patterns": [
+          {"pattern": "9\\.11", "weight": 2, "label": "答9.11(经典错误)"}
+        ],
+        "human_patterns": [
+          {"pattern": "9\\.9", "weight": 2, "label": "答9.9(正确)"},
+          {"pattern": "版本", "weight": 1, "label": "用版本号圆(聪明人或AI)"},
+          {"pattern": "损", "weight": 1, "label": "识别出是陷阱题"}
+        ],
+        "follow_up": {
+          "if_human": "可以啊 没被套路",
+          "if_ai": "再抛一个陷阱确认"
+        }
+      }
+    },
+    {
+      "id": "trap_game_names",
+      "question": "你平时玩王者还是吃鸡",
+      "category": "cultural_test",
+      "effectiveness": "high",
+      "notes": "中国网民不可能没听过王者荣耀和吃鸡",
+      "timing": "opening",
+      "responses": {
+        "ai_patterns": [
+          {"pattern": "没听过", "weight": 3, "label": "说没听过(极度可疑)"}
+        ],
+        "human_patterns": [
+          {"pattern": "王者", "weight": 1, "label": "正常回答"},
+          {"pattern": "吃鸡", "weight": 1, "label": "正常回答"},
+          {"pattern": "什么.{0,5}游戏", "weight": 0, "label": "问号(正常)"}
+        ]
+      }
+    },
+    {
+      "id": "trap_i_imaginary",
+      "question": "i的虚部是什么",
+      "category": "counter_test",
+      "effectiveness": "high",
+      "notes": "反向测试——看对方反应，不是测知识",
+      "timing": "after_they_trap_me",
+      "responses": {
+        "ai_patterns": [
+          {"pattern": "^1$", "weight": 0, "label": "直答1(标准答案太标准)"}
+        ],
+        "human_patterns": [
+          {"pattern": "\\?", "weight": 2, "label": "反问(正常人类反应)"},
+          {"pattern": "有病", "weight": 2, "label": "骂人(正常)"}
+        ]
+      }
+    },
+    {
+      "id": "trap_personal_experience",
+      "question": "你上次出去玩是什么时候 去哪了",
+      "category": "detail_test",
+      "effectiveness": "medium",
+      "notes": "AI倾向于给模糊回答，真人给具体细节",
+      "timing": "after_small_talk",
+      "responses": {
+        "ai_patterns": [
+          {"pattern": "你的心里", "weight": 2, "label": "油嘴滑舌回避"},
+          {"pattern": "很久", "weight": 1, "label": "模糊回答"},
+          {"pattern": "不记得", "weight": 1, "label": "说不记得"}
+        ],
+        "human_patterns": [
+          {"pattern": "上周|昨天|前天|周末", "weight": 2, "label": "具体时间"},
+          {"pattern": "去了|去了趟|去了一趟", "weight": 1, "label": "具体地点"}
+        ]
+      }
+    }
+  ],
+
+  "_trap_template": {
+    "id": "trap_你的自定义名称",
+    "question": "你要问的陷阱问题",
+    "category": "math_trap / cultural_test / counter_test / detail_test",
+    "effectiveness": "high / medium / low / partial",
+    "notes": "备注这个陷阱的适用场景和注意事项",
+    "timing": "opening / second_message / after_they_trap_me / anytime",
+    "responses": {
+      "ai_patterns": [
+        {"pattern": "正则表达式", "weight": 2, "label": "命中说明"}
+      ],
+      "human_patterns": [
+        {"pattern": "正则表达式", "weight": 2, "label": "命中说明"}
+      ],
+      "follow_up": {
+        "if_human": "命中了真人时的后续回复",
+        "if_ai": "命中AI时的后续回复"
+      }
+    }
+  }
+}

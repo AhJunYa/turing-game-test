@@ -1,0 +1,51 @@
+# Turing Test Game — 全局配置
+# 改这里的参数就能控制引擎行为，不用改代码
+
+game:
+  # 目标游戏地址
+  url: "https://anyanygame.com/turing-test"
+  ws_url: "wss://anyanygame.com/api/turing/socket"
+  rest_base: "https://anyanygame.com/api/turing"
+
+auth:
+  # 方式一：直接填 JWT token（已有账号时用）
+  jwt: ""
+  # 方式二：自动注册登录
+  register:
+    username: "penetest01"
+    password: "test123456"
+
+browser:
+  # 可见窗口模式（推荐，绕过无头检测）
+  headless: false
+  # 视口大小
+  viewport: [1280, 800]
+  # User-Agent（留空用默认）
+  user_agent: ""
+
+strategy:
+  # 默认策略名
+  default: "DefaultStrategy"
+  # 策略相关文件路径（相对于项目根目录）
+  trap_file: "strategies/trap_questions.json"
+  judgment_file: "strategies/judgment_rules.json"
+  reply_file: "strategies/reply_templates.json"
+
+rate_limit:
+  # 最小请求间隔（秒）
+  min_interval: 3
+  # 连续最大局数
+  max_consecutive: 20
+  # 触发 429 后的等待时间（秒）
+  backoff_429: 120
+
+output:
+  # 对战记录文件
+  log_file: "records/match_log.jsonl"
+  # 截图目录
+  screenshot_dir: "records/screenshots/"
+  # 是否自动截图每局结果
+  auto_screenshot: false
+
+logging:
+  level: "INFO"  # DEBUG / INFO / WARNING / ERROR

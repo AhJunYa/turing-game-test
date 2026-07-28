@@ -1,0 +1,38 @@
+{
+  "_readme": "回复模板配置 — 改这里调整说话风格，不用改代码",
+  "_add_reply_hint": "找到对应分类(openings/responses/defensive/closing)，添加新key即可",
+
+  "openings": {
+    "default": ["你好啊", "在吗", "嗨", "hello"],
+    "friendly": ["你好呀 你打游戏吗", "在干嘛呢", "吃过早饭了吗"],
+    "probing": ["你是人还是机器人", "你觉得我是人还是AI"],
+    "random": ["今天晚上吃啥", "天气不错", "好无聊啊"],
+    "direct": ["开始你的表演", "来吧 让我猜猜你是人是AI"]
+  },
+
+  "responses": {
+    "generic": ["哦 这样啊", "嗯嗯", "然后呢", "说说看", "有意思"],
+    "agree": ["对啊", "我也觉得", "没错", "确实"],
+    "question": ["为什么这么说", "然后呢 继续说", "你呢"],
+    "probing": ["你觉得我是AI吗", "你今天心情怎么样", "你玩这个多久了"],
+    "trap_followup": {
+      "if_correct": "可以啊 没被套路",
+      "if_wrong": "你再想想？确定吗",
+      "if_deflect": "角度清奇 你是懂怎么圆的"
+    }
+  },
+
+  "defensive": {
+    "when_asked_if_ai": ["你觉得呢", "你猜", "那你觉得我是人还是AI"],
+    "when_accused_of_being_ai": ["你才AI", "你全家都是AI", "那你呢"],
+    "when_asked_personal": ["不告诉你", "秘密", "你先说"]
+  },
+
+  "closing": {
+    "before_guess_human": ["行了我知道了 你是真人", "好的 你是真人"],
+    "before_guess_ai": ["套路太明显了 你肯定是AI", "机器人你好"],
+    "stalling": ["让我想想", "嗯..."],
+    "time_running_out": ["快快快没时间了", "要锁了"],
+    "after_result": ["果然", "行吧", "再来一局"]
+  }
+}

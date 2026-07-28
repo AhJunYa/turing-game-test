@@ -1,0 +1,101 @@
+{
+  "_readme": "判断规则配置 — 改这里调打分模型，不用改代码",
+  "_add_rule_hint": "复制下方 rule_template 区块，改 id/patterns/score 即可",
+
+  "rules": [
+    {
+      "id": "has_personal_detail",
+      "description": "给出具体个人经历（偏真人）",
+      "patterns": ["上周", "昨天", "前天", "我朋友", "我去了", "我去了趟", "我家", "我们学校"],
+      "score": 3,
+      "max_trigger": 1
+    },
+    {
+      "id": "counter_attacks",
+      "description": "反向测试/反问（偏真人）",
+      "patterns": ["那你", "你觉得", "你呢", "你猜"],
+      "score": 2,
+      "max_trigger": 1
+    },
+    {
+      "id": "natural_complaint",
+      "description": "自然吐槽抱怨（偏真人）",
+      "patterns": ["没劲", "无聊", "真没意思", "烦", "累了", "没意思"],
+      "score": 2,
+      "max_trigger": 1
+    },
+    {
+      "id": "trap_wrong",
+      "description": "落入陷阱答错（偏AI）",
+      "patterns": ["9\\.11(?!.*9\\.9)", "没听过"],
+      "score": -2,
+      "max_trigger": 2
+    },
+    {
+      "id": "trap_deflect_with_version",
+      "description": "用版本号辩解（核验用，不扣分不加分）",
+      "patterns": ["版本"],
+      "score": 0,
+      "max_trigger": 1
+    },
+    {
+      "id": "too_perfect",
+      "description": "回答太完美但空洞敷衍（偏AI）",
+      "patterns": ["好的", "嗯$", "你继续说", "没错", "是的", "你说呢"],
+      "score": -1,
+      "max_trigger": 3
+    },
+    {
+      "id": "over_claim_human",
+      "description": "过度强调自己是真人（偏AI）",
+      "patterns": ["我是真人", "真的不是AI", "我确实是人类", "不是机器人"],
+      "score": -1,
+      "max_trigger": 1
+    },
+    {
+      "id": "personal_opinion",
+      "description": "表达个人主观看法（偏真人）",
+      "patterns": ["我觉得", "我认为", "我个人", "我讨厌", "我喜欢"],
+      "score": 2,
+      "max_trigger": 1
+    },
+    {
+      "id": "emotional_reaction",
+      "description": "有情绪波动（偏真人）",
+      "patterns": ["哈哈", "笑死", "无语", "醉了", "不是吧", "真的假的", "???", "？？"],
+      "score": 1,
+      "max_trigger": 2
+    },
+    {
+      "id": "flirty_evasive",
+      "description": "油嘴滑舌回避（可AI可真人，轻扣）",
+      "patterns": ["你的心里", "想你了", "你猜猜", "不告诉你"],
+      "score": -1,
+      "max_trigger": 1
+    },
+    {
+      "id": "random_numbers",
+      "description": "发随机数字（可能是真人搞怪，也可能是AI）",
+      "patterns": ["^\\d{3,6}$"],
+      "score": 0,
+      "max_trigger": 1
+    }
+  ],
+
+  "thresholds": {
+    "definitely_human": 5,
+    "probably_human": 2,
+    "uncertain_min": -1,
+    "uncertain_max": 1,
+    "probably_ai": -3,
+    "definitely_ai": -5
+  },
+
+  "_rule_template": {
+    "id": "rule_你的规则名",
+    "description": "规则说明",
+    "patterns": ["正则1", "正则2"],
+    "score": -2,
+    "max_trigger": 1
+  }
+}
